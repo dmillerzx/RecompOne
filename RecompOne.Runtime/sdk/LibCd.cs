@@ -327,6 +327,7 @@ public static class LibCd
                     var lba = CurrentLba;
                     _int1Lba = lba;
                     FifoReload(lba);
+                    Dispatcher.LoadByLba(lba);
                     if (_cbReady != 0)
                     {
                         c.A0 = DataReady;
@@ -567,6 +568,7 @@ public static class LibCd
                 var lba = CurrentLba;
                 _int1Lba = lba;
                 FifoReload(lba);
+                Dispatcher.LoadByLba(lba);
                 _lastIntr = DataReady;
                 _dataIntr = DataReady;
                 _cdDataPending = false;
@@ -1013,6 +1015,7 @@ public static class LibCd
         var bytes = Math.Min(data.Length - _fifoOff, words * 4);
         if (bytes < 0) bytes = 0;
 
+        if (!_inDataCb) Dispatcher.LoadByLba(lba);
         for (var j = 0; j < bytes; j++) m.WriteU8(madr + (uint)j, data[_fifoOff + j]);
         _fifoOff += bytes;
 
