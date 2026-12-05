@@ -264,36 +264,14 @@ public static class Dispatcher
 
         if (IsReturnSite(m, addr)) return;
 
-        // Check if any registered overlay contains this function and load it on-demand
-        // Guard: Do not on-demand swap another overlay if it collides with an already active resident overlay
+        // Check if any registered overlay contains this function and load it on-demand.
+        // Load(name) invokes HandleRegionOverwrites(overlay) so stage->boss (no1->bo4) and
+        // weapon->weapon (w0_037->w0_056) transitions swap cleanly even when LBAs differ (e.g. Ultimate v1.5).
         foreach (var (name, overlay) in _registry)
         {
             if (overlay.Functions.TryGetValue(addr, out fn) ||
                 (cached != addr && overlay.Functions.TryGetValue(cached, out fn)))
             {
-                lock (_active)
-                {
-                    if (!_active.Contains(name))
-                    {
-                        bool baseCollides = false;
-                        foreach (var a in _active)
-                        {
-                            if (_registry.TryGetValue(a, out var activeOvl) &&
-                                activeOvl.Base != 0 && activeOvl.Base == overlay.Base)
-                            {
-                                baseCollides = true;
-                                break;
-                            }
-                        }
-
-                        if (baseCollides)
-                        {
-                            Console.WriteLine($"[Dispatcher] Skipping on-demand load of '{name}' at 0x{addr:X8} to prevent clobbering active overlay");
-                            continue;
-                        }
-                    }
-                }
-
                 Console.WriteLine($"[Dispatcher] On-demand loading overlay '{name}' for function 0x{addr:X8}");
                 Load(name);
                 fn(c, m);
