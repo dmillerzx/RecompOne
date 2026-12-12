@@ -58,3 +58,9 @@ This project is proudly made by humans. AI was not involved in writing the code,
 This project does not support vibe-coded ports. AI can be a useful research tool, but it does not replace the human judgment needed to understand and correctly implement what you are building. **Code you don't understand is not code you wrote**.
 
 You do you, but we will not provide help or promote ports produced that way.
+
+---
+
+## Support
+
+If this project has been useful to you, you can support ongoing development on [GitHub Sponsors](https://github.com/sponsors/dmillerzx), [Ko-fi](https://ko-fi.com/dmillerzx), or [Buy Me a Coffee](https://buymeacoffee.com/dmillerzx). Totally optional—everything stays free and open source.
