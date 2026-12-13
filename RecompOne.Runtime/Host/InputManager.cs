@@ -152,7 +152,9 @@ public static unsafe class InputManager
         var kb = _keyboard;
         if (kb != null) s &= KeyState(kb, Settings.System.Input[0].Keys);
 
-        Controller.State = (ushort)(s & Controller.ConsumeExternalState());
+        Controller.State = Controller.MenuOwnsInput
+            ? Controller.MenuInput
+            : (ushort)(s & Controller.ConsumeExternalState());
 
         // A real stick wins over the overlay's virtual one; when no pad is attached
         // leave the axes alone so the on-screen joystick keeps working.

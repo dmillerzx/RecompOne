@@ -42,6 +42,9 @@ public static class Controller
     static ushort _external = 0xFFFF;
     static readonly byte[] _externalHold = new byte[16];
 
+    public static ushort MenuInput = 0xFFFF;
+    public static bool MenuOwnsInput;
+
     // A tap can begin and end between two polls, and a press that is only visible for a
     // single frame is unreliable - the game samples the pad once per frame and misses
     // most of them. Every press is therefore stretched to a minimum number of polled
